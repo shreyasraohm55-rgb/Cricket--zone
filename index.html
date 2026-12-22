@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cricket Zone 2026-2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #071426;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #061a35;
+    padding: 25px 10px;
+    text-align: center;
+    border-bottom: 3px solid #168cff;
+}
+
+header h1 {
+    color: #299cff;
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #c7d9ee;
+}
+
+nav {
+    background: #10294b;
+    padding: 13px;
+    text-align: center;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 7px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #299cff;
+}
+
+.hero {
+    text-align: center;
+    padding: 75px 15px;
+    background: linear-gradient(135deg,#0752a0,#071426);
+}
+
+.hero h2 {
+    color: #55b5ff;
+    font-size: 30px;
+}
+
+.hero p {
+    margin: 15px;
+    color: #d7e8fa;
+}
+
+section {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+section h2 {
+    color: #299cff;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #168cff;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    margin: 6px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0066cc;
+}
+
+.card {
+    background: #10294b;
+    padding: 20px;
+    max-width: 650px;
+    margin: 15px auto;
+    border-radius: 12px;
+    border: 1px solid #20538a;
+}
+
+input {
+    width: 90%;
+    max-width: 450px;
+    padding: 14px;
+    border-radius: 7px;
+    border: none;
+    font-size: 16px;
+}
+
+.table-box {
+    overflow-x: auto;
+    max-width: 700px;
+    margin: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #10294b;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #315477;
+}
+
+th {
+    background: #0752a0;
+}
+
+.score {
+    background: #10294b;
+    padding: 20px;
+    max-width: 650px;
+    margin: 15px auto;
+    border-radius: 12px;
+    border-left: 4px solid #168cff;
+    text-align: left;
+}
+
+.score h3 {
+    color: #55b5ff;
+    margin-bottom: 12px;
+}
+
+.score p {
+    margin: 9px 0;
+}
+
+.news-card {
+    background: #10294b;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 650px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.news-card h3 {
+    color: #55b5ff;
+}
+
+.news-card a, .profile-link {
+    color: #55b5ff;
+}
+
+.note {
+    color: #a9c6e3;
+    font-size: 13px;
+    margin: 15px;
+}
+
+footer {
+    background: #061a35;
+    padding: 25px;
+    text-align: center;
+    color: #b9d3ed;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏏 CRICKET ZONE</h1>
+<p>Your Ultimate Cricket Destination | 2026-2027</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#live">Live Scores</a>
+<a href="#ai">AI Assistant</a>
+<a href="#rankings">Rankings</a>
+<a href="#news">News</a>
+<a href="#about">About</a>
+</nav>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+<h2>WELCOME TO CRICKET ZONE</h2>
+<p>One Destination. Every Cricket Update.</p>
+<a href="#live">
+<button>Explore Cricket</button>
+</a>
+</div>
+
+<!-- LIVE SCORES -->
+
+<section id="live">
+
+<h2>🏏 LIVE CRICKET SCORES</h2>
+
+<button onclick="showMatches('ALL')">All</button>
+<button onclick="showMatches('LIVE')">Live</button>
+<button onclick="showMatches('UPCOMING')">Upcoming</button>
+<button onclick="showMatches('COMPLETED')">Completed</button>
+
+<div id="matches"></div>
+
+<button onclick="showMatches('ALL')">↻ Refresh</button>
+
+<p class="note">
+Demonstration matches only. Connect a cricket API for actual live scores.
+</p>
+
+</section>
+
+<!-- PLAYER SEARCH -->
+
+<section id="ai">
+
+<h2>🤖 CRICKET PLAYER ASSISTANT</h2>
+
+<p>Search any cricket player to know about them!</p>
+
+<br>
+
+<input
+type="text"
+id="player"
+placeholder="Search Hardik Pandya, Virat Kohli..."
+>
+
+<br>
+
+<button onclick="searchPlayer()">🔍 Search Player</button>
+
+<div class="card" id="result">
+Your player information will appear here.
+</div>
+
+</section>
+
+<!-- RANKINGS -->
+
+<section id="rankings">
+
+<h2>🌍 CRICKET RANKINGS</h2>
+
+<button onclick="showRanking('ODI')">ODI</button>
+<button onclick="showRanking('TEST')">TEST</button>
+<button onclick="showRanking('T20I')">T20I</button>
+
+<h3 id="formatTitle" style="margin:20px;color:#55b5ff">
+ODI TEAM RANKINGS
+</h3>
+
+<div class="table-box">
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Team</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody id="rankingData"></tbody>
+</table>
+</div>
+
+<a href="https://www.icc-cricket.com/rankings" target="_blank">
+<button>Official ICC Rankings</button>
+</a>
+
+<p class="note">
+Illustrative ranking data, not current official rankings.
+</p>
+
+</section>
+
+<!-- NEWS -->
+
+<section id="news">
+
+<h2>📰 CRICKET NEWS</h2>
+
+<div class="news-card">
+<h3>🌍 International Cricket News</h3>
+<p>Explore the latest international cricket headlines.</p>
+<a href="https://www.icc-cricket.com/news" target="_blank">
+Visit ICC News →
+</a>
+</div>
+
+<div class="news-card">
+<h3>🇮🇳 Indian Cricket News</h3>
+<p>Follow Indian cricket updates and announcements.</p>
+<a href="https://www.bcci.tv/" target="_blank">
+Visit BCCI →
+</a>
+</div>
+
+<div class="news-card">
+<h3>🏆 IPL Updates</h3>
+<p>Explore IPL news, teams and tournament information.</p>
+<a href="https://www.iplt20.com/" target="_blank">
+Visit IPL →
+</a>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2>ABOUT CRICKET ZONE</h2>
+
+<div class="card">
+<p>Welcome to Cricket Zone!</p>
+<br>
+<p>A website created for cricket lovers.</p>
+<br>
+<p>Explore players, scores, rankings and cricket news.</p>
+<br>
+<p>One Destination. Every Cricket Update.</p>
+</div>
+
+</section>
+
+<footer>
+<h3>🏏 CRICKET ZONE</h3>
+<p>2026-2027</p>
+<p>Made for Cricket Lovers ❤️</p>
+</footer>
+
+<script>
+
+// DEMONSTRATION MATCHES
+
+const matches = [
+{
+type:"LIVE",
+format:"T20",
+team1:"India",
+team2:"Australia",
+score1:"0/0 (0.0)",
+score2:"Yet to bat",
+status:"Demo score - Not a live feed"
+},
+{
+type:"UPCOMING",
+format:"ODI",
+team1:"England",
+team2:"South Africa",
+score1:"Match not started",
+score2:"Match not started",
+status:"Demo fixture"
+},
+{
+type:"COMPLETED",
+format:"TEST",
+team1:"New Zealand",
+team2:"Pakistan",
+score1:"Result unavailable",
+score2:"Result unavailable",
+status:"Demo match"
+}
+];
+
+function showMatches(filter) {
+
+let filtered = matches;
+
+if(filter !== "ALL") {
+filtered = matches.filter(m => m.type === filter);
+}
+
+const container = document.getElementById("matches");
+
+if(filtered.length === 0) {
+container.innerHTML = "<p>No matches available.</p>";
+return;
+}
+
+container.innerHTML = filtered.map(m => `
+<div class="score">
+<h3>${m.team1} vs ${m.team2}</h3>
+<p>🏏 ${m.format} Cricket</p>
+<p>${m.team1}: ${m.score1}</p>
+<p>${m.team2}: ${m.score2}</p>
+<p style="color:#55b5ff">${m.type}</p>
+<p>${m.status}</p>
+</div>
+`).join("");
+
+}
+
+showMatches("ALL");
+
+
+// PLAYER SEARCH
+
+async function searchPlayer() {
+
+const name = document.getElementById("player").value.trim();
+const result = document.getElementById("result");
+
+if(!name) {
+result.innerHTML = "Please enter a player name!";
+return;
+}
+
+result.innerHTML = "🔍 Searching for " + name + "...";
+
+try {
+
+// Search Wikipedia
+
+const searchURL =
+"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
+encodeURIComponent(name) +
+"&format=json&origin=*";
+
+const searchResponse = await fetch(searchURL);
+
+if(!searchResponse.ok) {
+throw new Error("Search failed");
+}
+
+const searchData = await searchResponse.json();
+
+if(!searchData.query.search.length) {
+throw new Error("Player not found");
+}
+
+const title = searchData.query.search[0].title;
+
+// Get player information
+
+const infoURL =
+"https://en.wikipedia.org/api/rest_v1/page/summary/" +
+encodeURIComponent(title);
+
+const infoResponse = await fetch(infoURL);
+
+if(!infoResponse.ok) {
+throw new Error("Information unavailable");
+}
+
+const data = await infoResponse.json();
+
+result.innerHTML = `
+<h2 style="color:#55b5ff">${data.title}</h2>
+
+${data.thumbnail ?
+`<img src="${data.thumbnail.source}"
+style="width:150px;border-radius:10px;margin:15px 0;">`
+: ""}
+
+<p>${data.extract}</p>
+
+<br>
+
+<a class="profile-link"
+href="${data.content_urls.desktop.page}"
+target="_blank">
+Read Full Profile →
+</a>
+`;
+
+} catch(error) {
+
+result.innerHTML =
+"Player information not found. Check internet connection or try another name.";
+
+}
+
+}
+
+// Allow Enter key for player search
+
+document.getElementById("player").addEventListener("keydown",
+function(event) {
+if(event.key === "Enter") {
+searchPlayer();
+}
+});
+
+
+// RANKINGS DATA - DEMO
+
+const teams = {
+
+ODI: [
+["India",116],
+["New Zealand",107],
+["South Africa",106],
+["Pakistan",104],
+["Australia",100]
+],
+
+TEST: [
+["South Africa",125],
+["Australia",122],
+["New Zealand",106],
+["India",105],
+["England",102]
+],
+
+T20I: [
+["England",269],
+["India",267],
+["Australia",260],
+["New Zealand",248],
+["South Africa",244]
+]
+
+};
+
+function showRanking(format) {
+
+document.getElementById("formatTitle").innerText =
+format + " TEAM RANKINGS";
+
+document.getElementById("rankingData").innerHTML =
+teams[format].map((team,index) => `
+<tr>
+<td>${index+1}</td>
+<td>${team[0]}</td>
+<td>${team[1]}</td>
+</tr>
+`).join("");
+
+}
+
+showRanking("ODI");
+
+</script>
+
+</body>
+</html>
